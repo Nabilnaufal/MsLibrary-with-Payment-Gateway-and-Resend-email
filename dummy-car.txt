@@ -1,0 +1,8 @@
+
+step :
+aktifin ngrok : ngrok http 8000
+
+
+4811 1111 1111 1114
+01/30
+123
