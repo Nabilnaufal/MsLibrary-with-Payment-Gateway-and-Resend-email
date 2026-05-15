@@ -98,7 +98,9 @@ class MembershipController extends Controller
             ->where('user_id', auth()->id())
             ->firstOrFail();
 
-        return view('member.membership.success', compact('transaction'));
+        return redirect()
+            ->route('member.plan')
+            ->with('success', 'Pembayaran berhasil. Membership kamu sedang diproses.');
     }
 
     public function pending(string $orderId)
@@ -108,7 +110,9 @@ class MembershipController extends Controller
             ->where('user_id', auth()->id())
             ->firstOrFail();
 
-        return view('member.membership.pending', compact('transaction'));
+        return redirect()
+            ->route('member.plan')
+            ->with('success', 'Pembayaran sedang diproses. Silakan tunggu konfirmasi dari Midtrans.');
     }
 
     public function notification(Request $request)
