@@ -9,20 +9,7 @@
             <h1 class="text-2xl font-bold text-slate-900">Activity Log</h1>
             <p class="text-slate-500 mt-1">Track all system activities and changes</p>
         </div>
-        <div class="flex gap-3">
-            <select
-                class="px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 text-sm bg-white">
-                <option value="">All Activities</option>
-                <option value="book">Books</option>
-                <option value="member">Members</option>
-                <option value="borrowing">Borrowings</option>
-                <option value="user">Users</option>
-            </select>
-            <x-button variant="outline">
-                <x-icon name="download" class="w-4 h-4" />
-                Export
-            </x-button>
-        </div>
+
     </div>
 
     <!-- Activity Timeline -->
