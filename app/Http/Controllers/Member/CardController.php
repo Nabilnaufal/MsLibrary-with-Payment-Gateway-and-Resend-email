@@ -14,9 +14,7 @@ class CardController extends Controller
 
         $settings = Setting::first();
 
-        $maxBooks = $user->tipe === 'vip'
-            ? 10
-            : ($settings->max_books ?? 0);
+        $maxBooks = $user->tipe === 'vip' ? 10 : ($settings->max_books ?? 0);
 
         return view('member.card', compact('user', 'maxBooks'));
     }
@@ -25,14 +23,19 @@ class CardController extends Controller
     {
         $user = auth()->user();
 
-        $html = view('member.card', compact('user'))->render();
+        $settings = Setting::first();
+
+        $maxBooks = $user->tipe === 'vip' ? 10 : ($settings->max_books ?? 0);
+
+        $html = view('member.card-pdf', compact('user', 'maxBooks'))->render();
 
         $path = storage_path('app/public/membership-card.pdf');
 
         Browsershot::html($html)
             ->format('A4')
             ->margins(0, 0, 0, 0)
-            ->showBackgorund()
+            ->showBackground()
+            ->timeout(120)
             ->save($path);
 
         return response()->download($path);
