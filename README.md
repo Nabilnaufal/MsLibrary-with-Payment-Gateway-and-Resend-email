@@ -1,11 +1,11 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="310" alt="Laravel Logo">
 
-  <h1>LibraryMS - Sistem Perpustakaan</h1>
+  <h1>LibraryMS - Library System</h1>
 
   <p>
-    Aplikasi manajemen perpustakaan berbasis Laravel untuk mengelola buku, kategori, member,
-    peminjaman, pengembalian, reminder keterlambatan, dan upgrade membership VIP.
+    A Laravel-based library management application for managing books, categories, members,
+    loans, returns, overdue reminders, and VIP membership upgrades.
   </p>
 
   <p>
@@ -18,94 +18,94 @@
 
 ---
 
-## Daftar Isi
+## Table of Contents
 
-- [Tentang Proyek](#tentang-proyek)
-- [Fitur Utama](#fitur-utama)
-- [Role Pengguna](#role-pengguna)
-- [Tools dan Teknologi](#tools-dan-teknologi)
-- [Integrasi Pembayaran dan Email](#integrasi-pembayaran-dan-email)
-- [Cara Menjalankan](#cara-menjalankan)
-- [Konfigurasi Environment](#konfigurasi-environment)
-- [Struktur Singkat](#struktur-singkat)
-- [Catatan](#catatan)
+- [About the Project](#about-the-project)
+- [Key Features](#key-features)
+- [User Roles](#user-roles)
+- [Tools and Technologies](#tools-and-technologies)
+- [Payment and Email Integration](#payment-and-email-integration)
+- [How to Run](#how-to-run)
+- [Environment Configuration](#environment-configuration)
+- [Brief Structure](#brief-structure)
+- [Notes](#notes)
 
-## Tentang Proyek
+## About the Project
 
-LibraryMS adalah sistem perpustakaan berbasis web. Proyek ini dibuat dengan Laravel, tetapi isi aplikasinya sudah spesifik untuk kebutuhan perpustakaan: admin bisa mengatur koleksi buku dan transaksi peminjaman, member bisa melihat dashboard pribadi, riwayat, kartu member digital, serta melakukan upgrade VIP melalui Midtrans.
+LibraryMS is a web-based library system. The project is built with Laravel, but the application's contents are specific to library needs: admins can manage the book collection and loan transactions, members can view a personal dashboard, history, and a digital member card, and upgrade to VIP through Midtrans.
 
-Secara garis besar, aplikasi ini menangani:
+At a high level, this application handles:
 
-- Data buku, kategori, stok, cover, lokasi rak, dan informasi penerbit.
-- Data member dengan status aktif atau suspended.
-- Peminjaman multi-buku dalam satu transaksi.
-- Pengembalian buku dengan kondisi `good`, `damaged`, atau `lost`.
-- Perhitungan keterlambatan dan denda berdasarkan pengaturan aplikasi.
-- Reminder email untuk member yang terlambat mengembalikan buku.
-- Membership Free dan VIP.
-- Pembayaran upgrade VIP memakai Midtrans Snap.
-- Pengiriman email memakai Resend sebagai pengganti SMTP utama.
+- Book data, categories, stock, covers, shelf locations, and publisher information.
+- Member data with active or suspended status.
+- Multi-book loans within a single transaction.
+- Book returns with a condition of `good`, `damaged`, or `lost`.
+- Overdue calculation and fines based on application settings.
+- Email reminders for members who are late returning books.
+- Free and VIP memberships.
+- VIP upgrade payments using Midtrans Snap.
+- Email delivery using Resend as the main SMTP replacement.
 
-## Fitur Utama
+## Key Features
 
 <details open>
-<summary><strong>Admin Perpustakaan</strong></summary>
+<summary><strong>Library Admin</strong></summary>
 
-- Dashboard admin.
-- CRUD buku lengkap dengan upload cover.
-- CRUD kategori buku.
-- Filter dan pencarian buku berdasarkan judul, penulis, ISBN, status, dan kategori.
-- Manajemen member, termasuk suspend dan aktivasi member.
-- Input transaksi peminjaman buku.
-- Validasi stok buku sebelum peminjaman.
-- Limit peminjaman berdasarkan tipe member:
-  - Free mengikuti pengaturan `max_books`.
-  - VIP bisa meminjam sampai 10 buku.
-- Pengembalian buku dan update stok otomatis jika buku tidak hilang.
-- Halaman overdue untuk melihat keterlambatan.
-- Reminder email keterlambatan ke satu member atau semua member terlambat.
-- Activity log dari perubahan buku, kategori, dan peminjaman.
-- Pengaturan aplikasi seperti nama perpustakaan, durasi pinjam, denda, dan auto suspend.
+- Admin dashboard.
+- Book CRUD complete with cover upload.
+- Book category CRUD.
+- Book filtering and search by title, author, ISBN, status, and category.
+- Member management, including suspending and activating members.
+- Book loan transaction entry.
+- Book stock validation before a loan.
+- Loan limit based on member type:
+  - Free follows the `max_books` setting.
+  - VIP can borrow up to 10 books.
+- Book returns and automatic stock updates if the book isn't lost.
+- Overdue page for viewing late returns.
+- Overdue email reminders to a single member or all late members.
+- Activity log of book, category, and loan changes.
+- Application settings such as library name, loan duration, fines, and auto suspend.
 
 </details>
 
 <details open>
 <summary><strong>Member</strong></summary>
 
-- Register, login, logout, verifikasi email, lupa password, dan reset password.
-- Dashboard member.
-- Melihat buku yang sedang dipinjam.
-- Melihat riwayat peminjaman.
-- Mengubah profil dan password.
-- Melihat kartu member digital.
-- Download kartu member sebagai PDF menggunakan Browsershot.
-- Melihat paket membership.
-- Upgrade ke VIP melalui Midtrans Snap.
+- Register, login, logout, email verification, forgot password, and password reset.
+- Member dashboard.
+- View currently borrowed books.
+- View loan history.
+- Change profile and password.
+- View the digital member card.
+- Download the member card as a PDF using Browsershot.
+- View membership plans.
+- Upgrade to VIP through Midtrans Snap.
 
 </details>
 
 <details>
 <summary><strong>Super Admin</strong></summary>
 
-- Dashboard super admin.
-- Membuat admin atau super admin baru.
-- Mengaktifkan dan menonaktifkan admin.
-- Menghapus admin biasa.
-- Melihat activity/analytics.
+- Super admin dashboard.
+- Create new admins or super admins.
+- Enable and disable admins.
+- Delete regular admins.
+- View activity/analytics.
 
 </details>
 
-## Role Pengguna
+## User Roles
 
-| Role | Akses Utama |
+| Role | Main Access |
 | --- | --- |
-| `member` | Dashboard member, kartu member, riwayat, peminjaman aktif, profile, upgrade VIP |
-| `admin` | Dashboard admin, buku, kategori, peminjaman, member, overdue, activity, settings |
-| `superadmin` | Semua akses admin ditambah manajemen admin dan analytics |
+| `member` | Member dashboard, member card, history, active loans, profile, VIP upgrade |
+| `admin` | Admin dashboard, books, categories, loans, members, overdue, activity, settings |
+| `superadmin` | All admin access plus admin management and analytics |
 
-> Setelah login, route `/dashboard` otomatis mengarahkan user ke dashboard sesuai role.
+> After logging in, the `/dashboard` route automatically redirects the user to the dashboard for their role.
 
-## Tools dan Teknologi
+## Tools and Technologies
 
 <table>
   <tr>
@@ -113,116 +113,116 @@ Secara garis besar, aplikasi ini menangani:
       <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" width="52" alt="Laravel"><br>
       <strong>Laravel 12</strong>
     </td>
-    <td>Framework utama untuk routing, MVC, auth, migration, queue, mail, dan Eloquent ORM.</td>
+    <td>Main framework for routing, MVC, auth, migrations, queues, mail, and Eloquent ORM.</td>
   </tr>
   <tr>
     <td align="center">
       <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" width="52" alt="PHP"><br>
       <strong>PHP 8.2+</strong>
     </td>
-    <td>Bahasa backend yang dipakai aplikasi.</td>
+    <td>The backend language used by the application.</td>
   </tr>
   <tr>
     <td align="center">
       <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" width="52" alt="Database"><br>
       <strong>Database</strong>
     </td>
-    <td>Konfigurasi default contoh memakai SQLite, tetapi Laravel juga bisa memakai MySQL/MariaDB lewat `.env`.</td>
+    <td>The default example configuration uses SQLite, but Laravel can also use MySQL/MariaDB via `.env`.</td>
   </tr>
   <tr>
     <td align="center">
       <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" width="52" alt="Tailwind CSS"><br>
       <strong>Tailwind CSS</strong>
     </td>
-    <td>Styling UI pada Blade views, dibantu plugin <code>@tailwindcss/forms</code>.</td>
+    <td>UI styling for Blade views, with help from the <code>@tailwindcss/forms</code> plugin.</td>
   </tr>
   <tr>
     <td align="center">
       <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg" width="52" alt="Vite"><br>
       <strong>Vite</strong>
     </td>
-    <td>Build tool frontend untuk asset CSS dan JavaScript Laravel.</td>
+    <td>Frontend build tool for Laravel CSS and JavaScript assets.</td>
   </tr>
   <tr>
     <td align="center">
       <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/alpinejs/alpinejs-original.svg" width="52" alt="Alpine.js"><br>
       <strong>Alpine.js</strong>
     </td>
-    <td>Interaksi ringan di frontend.</td>
+    <td>Lightweight frontend interactions.</td>
   </tr>
   <tr>
     <td align="center">
       <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" width="52" alt="Node.js"><br>
       <strong>Node.js</strong>
     </td>
-    <td>Menjalankan dependency frontend, Vite, Puppeteer, dan build asset.</td>
+    <td>Runs frontend dependencies, Vite, Puppeteer, and asset builds.</td>
   </tr>
   <tr>
     <td align="center">
       <img src="https://raw.githubusercontent.com/veritrans/logo/master/logo/Midtrans%20Logo/midtrans_logo.svg" width="86" alt="Midtrans"><br>
       <strong>Midtrans</strong>
     </td>
-    <td>Payment gateway untuk upgrade membership VIP menggunakan Midtrans Snap.</td>
+    <td>Payment gateway for VIP membership upgrades using Midtrans Snap.</td>
   </tr>
   <tr>
     <td align="center">
       <img src="https://cdn.simpleicons.org/resend/000000" width="52" alt="Resend"><br>
       <strong>Resend</strong>
     </td>
-    <td>Mailer utama aplikasi. Dipakai sebagai pengganti SMTP untuk pengiriman email.</td>
+    <td>The application's main mailer. Used as an SMTP replacement for sending emails.</td>
   </tr>
   <tr>
     <td align="center">
       <img src="https://avatars.githubusercontent.com/u/7535935?s=120&v=4" width="52" alt="Spatie"><br>
       <strong>Browsershot</strong>
     </td>
-    <td>Membuat PDF kartu member dari Blade/HTML, dibantu Puppeteer.</td>
+    <td>Generates member card PDFs from Blade/HTML, with help from Puppeteer.</td>
   </tr>
 </table>
 
-## Integrasi Pembayaran dan Email
+## Payment and Email Integration
 
 ### Midtrans
 
-Proyek ini sudah memakai Midtrans melalui package `midtrans/midtrans-php`.
+This project already uses Midtrans through the `midtrans/midtrans-php` package.
 
-Alur yang dipakai:
+The flow used:
 
-1. Member membuka halaman plan.
-2. Member klik upgrade VIP.
-3. Aplikasi membuat transaksi `VIP-{user_id}-{timestamp}` senilai `Rp89.000`.
-4. Laravel meminta `snap_token` ke Midtrans.
-5. Frontend membuka Midtrans Snap sandbox.
-6. Midtrans mengirim notifikasi ke endpoint:
+1. The member opens the plans page.
+2. The member clicks upgrade to VIP.
+3. The application creates a transaction `VIP-{user_id}-{timestamp}` worth `Rp89.000`.
+4. Laravel requests a `snap_token` from Midtrans.
+5. The frontend opens Midtrans Snap sandbox.
+6. Midtrans sends a notification to the endpoint:
 
 ```txt
 POST /midtrans/membership/notification
 ```
 
-Jika status transaksi sukses, tipe user berubah dari `free` menjadi `vip`.
+If the transaction status is successful, the user type changes from `free` to `vip`.
 
 ### Resend
 
-Proyek ini sudah memakai `resend/resend-laravel`.
+This project already uses `resend/resend-laravel`.
 
-Di `config/mail.php`, default mailer diarahkan ke:
+In `config/mail.php`, the default mailer points to:
 
 ```env
 MAIL_MAILER=resend
 ```
 
-Resend dipakai untuk pengiriman email aplikasi, termasuk reminder keterlambatan. Jadi email tidak bergantung pada SMTP utama, selama `RESEND_API_KEY` sudah diisi.
+Resend is used for sending application emails, including overdue reminders. So email doesn't depend on the main SMTP, as long as `RESEND_API_KEY` is filled in.
 
-## Cara Menjalankan
+## How to Run
 
-Pastikan sudah terpasang:
+Make sure you have installed:
 
-- PHP 8.2 atau lebih baru.
+- PHP 8.2 or newer.
 - Composer.
-- Node.js dan npm.
-- Database SQLite/MySQL/MariaDB.
+- Node.js and npm.
+- A SQLite/MySQL/MariaDB database.
 
-Clone atau buka folder proyek, lalu jalankan:
+Clone or open the project folder, then run:
 
 ```bash
 composer install
@@ -231,41 +231,41 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Jika memakai SQLite:
+If using SQLite:
 
 ```bash
 touch database/database.sqlite
 php artisan migrate --seed
 ```
 
-Jika memakai MySQL/MariaDB, ubah konfigurasi database di `.env`, lalu jalankan:
+If using MySQL/MariaDB, change the database configuration in `.env`, then run:
 
 ```bash
 php artisan migrate --seed
 ```
 
-Jalankan aplikasi untuk development:
+Run the application for development:
 
 ```bash
 composer run dev
 ```
 
-Atau jalankan server dan Vite secara terpisah:
+Or run the server and Vite separately:
 
 ```bash
 php artisan serve
 npm run dev
 ```
 
-Akses aplikasi lewat:
+Access the application at:
 
 ```txt
 http://127.0.0.1:8000
 ```
 
-## Konfigurasi Environment
+## Environment Configuration
 
-Tambahkan atau sesuaikan nilai berikut di `.env`:
+Add or adjust the following values in `.env`:
 
 ```env
 APP_NAME=LibraryMS
@@ -276,49 +276,49 @@ DB_CONNECTION=sqlite
 MAIL_MAILER=resend
 MAIL_FROM_ADDRESS=no-reply@example.com
 MAIL_FROM_NAME="${APP_NAME}"
-RESEND_API_KEY=isi_api_key_resend
+RESEND_API_KEY=fill_in_resend_api_key
 
-MIDTRANS_SERVER_KEY=isi_server_key_midtrans
-MIDTRANS_CLIENT_KEY=isi_client_key_midtrans
+MIDTRANS_SERVER_KEY=fill_in_midtrans_server_key
+MIDTRANS_CLIENT_KEY=fill_in_midtrans_client_key
 MIDTRANS_IS_PRODUCTION=false
 MIDTRANS_IS_SANITIZED=true
 MIDTRANS_IS_3DS=true
 ```
 
-Untuk mode sandbox Midtrans, script Snap yang dipakai berada di:
+For Midtrans sandbox mode, the Snap script used is at:
 
 ```txt
 https://app.sandbox.midtrans.com/snap/snap.js
 ```
 
-## Struktur Singkat
+## Brief Structure
 
 ```txt
-app/Http/Controllers/Admin        Controller untuk fitur admin
-app/Http/Controllers/Member       Controller untuk fitur member
-app/Http/Controllers/SuperAdmin   Controller untuk fitur super admin
-app/Mail                          Email reminder keterlambatan
-app/Models                        Model data aplikasi
-app/Observers                     Activity log otomatis
-database/migrations               Struktur tabel database
-database/seeders                  Seeder awal aplikasi
-resources/views                   Blade view untuk UI
-routes/web.php                    Route utama aplikasi
-config/services.php               Konfigurasi Midtrans dan Resend
-config/mail.php                   Konfigurasi mailer
+app/Http/Controllers/Admin        Controller for admin features
+app/Http/Controllers/Member       Controller for member features
+app/Http/Controllers/SuperAdmin   Controller for super admin features
+app/Mail                          Overdue reminder emails
+app/Models                        Application data models
+app/Observers                     Automatic activity log
+database/migrations               Database table structure
+database/seeders                  Initial application seeders
+resources/views                   Blade views for the UI
+routes/web.php                    Main application routes
+config/services.php               Midtrans and Resend configuration
+config/mail.php                   Mailer configuration
 ```
 
-## Catatan
+## Notes
 
-- Seeder default membuat user `test@example.com` dengan password `password`.
-- User dari seeder default memiliki role `member`.
-- Akun `admin` atau `superadmin` perlu dibuat sendiri, misalnya lewat database, tinker, atau fitur superadmin jika sudah ada akun superadmin.
-- Karena model `User` memakai `MustVerifyEmail`, beberapa route dashboard membutuhkan email yang sudah terverifikasi.
-- Download kartu member memakai Browsershot dan Puppeteer, jadi environment server perlu mendukung Chromium/Puppeteer.
+- The default seeder creates the user `test@example.com` with the password `password`.
+- The user from the default seeder has the `member` role.
+- An `admin` or `superadmin` account needs to be created yourself, for example via the database, tinker, or the superadmin feature if a superadmin account already exists.
+- Because the `User` model uses `MustVerifyEmail`, some dashboard routes require a verified email.
+- Downloading the member card uses Browsershot and Puppeteer, so the server environment needs to support Chromium/Puppeteer.
 
 ---
 
 <div align="center">
   <strong>LibraryMS</strong><br>
-  Sistem perpustakaan Laravel dengan Midtrans, Resend, Tailwind CSS, dan dashboard multi-role.
+  A Laravel library system with Midtrans, Resend, Tailwind CSS, and a multi-role dashboard.
 </div>
