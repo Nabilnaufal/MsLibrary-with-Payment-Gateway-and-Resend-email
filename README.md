@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./public/images/libraryms-logo.svg" width="520" alt="LibraryMS logo">
+  <img src="./public/images/libraryms-logo.png" width="480" alt="LibraryMS logo">
 
   <h1>LibraryMS - Library System</h1>
 
